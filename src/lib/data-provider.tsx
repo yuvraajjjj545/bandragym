@@ -12,7 +12,10 @@ export type InquiryType =
   | "General Question"
   | "Press / Media"
   | "Collaboration"
-  | "Other";
+  | "Other"
+  | "Free trial";
+
+export type MemberStatus = "pending" | "contacted" | "joined" | "not_joined";
 
 export type MessageStatus = "new" | "read" | "archived";
 
@@ -25,6 +28,12 @@ export interface ContactMessage {
   message: string;
   status: MessageStatus;
   created_at: string;
+  phone?: string;
+  fitness_goal?: string;
+  visit_date?: string | null;
+  visit_time?: string;
+  member_status?: MemberStatus;
+  owner_notes?: string;
 }
 
 export interface Profile {
@@ -38,6 +47,16 @@ export interface CreateContactMessageInput {
   subject: string;
   inquiry_type: InquiryType;
   message: string;
+  phone?: string;
+  fitness_goal?: string;
+  visit_date?: string | null;
+  visit_time?: string;
+}
+
+export interface UpdateMemberInput {
+  id: string;
+  member_status?: MemberStatus;
+  owner_notes?: string;
 }
 
 export interface MessageFilters {
@@ -64,6 +83,7 @@ export interface AppDataProvider {
   useCreateContactMessage(): MutationResult<CreateContactMessageInput>;
   useMessages(filters: MessageFilters): ReadResult<ContactMessage[]>;
   useUpdateMessageStatus(): MutationResult<UpdateMessageStatusInput>;
+  useUpdateMember(): MutationResult<UpdateMemberInput>;
 }
 
 export const DataProviderContext = createContext<AppDataProvider | null>(null);
@@ -75,7 +95,7 @@ export function useDataProvider(): AppDataProvider {
 }
 
 const MESSAGE_COLUMNS =
-  "id, name, email, subject, inquiry_type, message, status, created_at";
+  "id, name, email, subject, inquiry_type, message, status, created_at, phone, fitness_goal, visit_date, visit_time, member_status, owner_notes";
 
 export function SupabaseDataProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -110,6 +130,10 @@ export function SupabaseDataProvider({ children }: { children: ReactNode }) {
           const { error } = await supabase.from("contact_messages").insert({
             name: input.name,
             email: input.email,
+            phone: input.phone ?? "",
+            fitness_goal: input.fitness_goal ?? "",
+            visit_date: input.visit_date || null,
+            visit_time: input.visit_time ?? "",
             subject: input.subject,
             inquiry_type: input.inquiry_type,
             message: input.message,
@@ -196,6 +220,28 @@ export function SupabaseDataProvider({ children }: { children: ReactNode }) {
         onSettled: () => {
           queryClient.invalidateQueries({ queryKey: ["messages", userId] });
         },
+      });
+      return { mutate: mutation.mutate, isPending: mutation.isPending };
+    },
+
+    useUpdateMember: () => {
+      const mutation = useMutation({
+        mutationFn: async (input: UpdateMemberInput) => {
+          const patch: { member_status?: MemberStatus; owner_notes?: string } = {};
+          if (input.member_status) patch.member_status = input.member_status;
+          if (input.owner_notes !== undefined) patch.owner_notes = input.owner_notes;
+          const { error } = await supabase
+            .from("contact_messages")
+            .update(patch)
+            .eq("id", input.id)
+            .eq("owner_id", userId!);
+          if (error) throw error;
+          return null;
+        },
+        onSuccess: () => {
+          queryClient.invalidateQueries({ queryKey: ["messages", userId] });
+        },
+        onError: () => toast.error("Couldn't save — try again."),
       });
       return { mutate: mutation.mutate, isPending: mutation.isPending };
     },

@@ -201,7 +201,7 @@ export const siteContent: SiteContent = {
             title="Book a free trial"
             media={ <Img photo={ h.hero } /> }
             rows={ [
-              { id: "call", label: "Free trial", content: <><p>One free session with a coach. Tell us your goals and we will set you up with the right plan.</p><ContactDetailsForm subject="Free trial" /></> },
+              { id: "call", label: "Free trial", content: <><p>One free session with a coach. Tell us your goals and we will set you up with the right plan.</p><ContactDetailsForm subject="Free trial" inquiryType="Free trial" fields="trial" /></> },
               { id: "visit", label: "Visit", content: <><p>Rehan Plaza, Floor 1, Turner Road, Bandra West, Mumbai 400050. Step-free, with lockers and showers.</p><p>Every day, 5:00 to 23:00.</p></> },
               { id: "phone", label: "Call", content: <><p>+91 98200 12345</p></> }
             ] }

@@ -52,6 +52,11 @@ export function SeedDataProvider({ children }: { children: ReactNode }) {
         setMessages((list) => list.map((m) => (m.id === id ? { ...m, status } : m))),
       isPending: false,
     }),
+    useUpdateMember: () => ({
+      mutate: ({ id, ...patch }) =>
+        setMessages((list) => list.map((m) => (m.id === id ? { ...m, ...patch } : m))),
+      isPending: false,
+    }),
   };
 
   return (

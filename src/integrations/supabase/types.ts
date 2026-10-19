@@ -18,35 +18,53 @@ export type Database = {
         Row: {
           created_at: string
           email: string
+          fitness_goal: string
           id: string
           inquiry_type: string
+          member_status: string
           message: string
           name: string
           owner_id: string | null
+          owner_notes: string
+          phone: string
           status: string
           subject: string
+          visit_date: string | null
+          visit_time: string
         }
         Insert: {
           created_at?: string
-          email: string
+          email?: string
+          fitness_goal?: string
           id?: string
           inquiry_type: string
+          member_status?: string
           message: string
           name: string
           owner_id?: string | null
+          owner_notes?: string
+          phone?: string
           status?: string
           subject: string
+          visit_date?: string | null
+          visit_time?: string
         }
         Update: {
           created_at?: string
           email?: string
+          fitness_goal?: string
           id?: string
           inquiry_type?: string
+          member_status?: string
           message?: string
           name?: string
           owner_id?: string | null
+          owner_notes?: string
+          phone?: string
           status?: string
           subject?: string
+          visit_date?: string | null
+          visit_time?: string
         }
         Relationships: []
       }

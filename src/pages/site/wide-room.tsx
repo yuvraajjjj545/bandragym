@@ -39,10 +39,10 @@ const quotes = [
 
 const sessions = [
   { id: "memberships", label: "Memberships", items: [
-    { id: "open", name: "Open gym", price: "$79/mo", text: "Full access to the floor, racks and cardio, 5am to 11pm, seven days a week." },
-    { id: "classes", name: "Unlimited classes", price: "$149/mo", text: "Strength, conditioning and mobility classes, plus open gym access." },
-    { id: "pt", name: "Personal training", price: "$90", text: "Sixty minutes one-to-one with a coach, with a programme built for you." },
-    { id: "teams", name: "Team and corporate", price: "From $900", text: "Group memberships and on-site sessions for workplaces and sports teams." }
+    { id: "open", name: "Open gym", price: "₹8,000/mo", text: "Full access to the floor, racks and cardio, 5am to 11pm, seven days a week." },
+    { id: "classes", name: "Unlimited classes", price: "₹12,000/mo", text: "Strength, conditioning and mobility classes, plus open gym access." },
+    { id: "pt", name: "Personal training", price: "₹2,500", text: "Sixty minutes one-to-one with a coach, with a programme built for you." },
+    { id: "teams", name: "Team and corporate", price: "From ₹60,000", text: "Group memberships and on-site sessions for workplaces and sports teams." }
   ] }
 ];
 
@@ -59,10 +59,10 @@ const questions = [
 
 const fees = [
   { id: "fees", label: "Prices", items: [
-    { id: "day", name: "Day pass", price: "$20", text: "One visit, full access." },
-    { id: "open", name: "Open gym", price: "$79/mo", text: "Month to month." },
-    { id: "classes", name: "Unlimited classes", price: "$149/mo", text: "Includes open gym." },
-    { id: "pt", name: "Personal training", price: "$90", text: "Sixty minutes." }
+    { id: "day", name: "Day pass", price: "₹500", text: "One visit, full access." },
+    { id: "open", name: "Open gym", price: "₹8,000/mo", text: "Month to month." },
+    { id: "classes", name: "Unlimited classes", price: "₹12,000/mo", text: "Includes open gym." },
+    { id: "pt", name: "Personal training", price: "₹2,500", text: "Sixty minutes." }
   ] }
 ];
 
@@ -80,14 +80,14 @@ export const siteContent: SiteContent = {
   hero: (
     <BreathingHero
       title="Get strong. Stay strong."
-      lede="Coached strength training, classes and open gym in Brooklyn, for every level."
+      lede="Coached strength training, classes and open gym in Bandra, for every level."
       action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Book a free trial →</TextLink></span> }
       media={ <Img photo={ h.hero } /> }
     />
   ),
   footer: {
     contact: { label: "Start here", text: "Book a free trial session", action: <TextLink href={ "/contact" }>Free trial</TextLink> },
-    address: { label: "Gym / Brooklyn", lines: [ "Iron Room Gym", "214 Atlantic Avenue, Floor 3", "Brooklyn, NY 11201" ], action: <TextLink href="mailto:hello@ironroom.example">hello@ironroom.example</TextLink> },
+    address: { label: "Gym / Bandra", lines: [ "Iron Room Gym", "Rehan Plaza, Floor 1, Turner Road", "Bandra West, Mumbai 400050" ], action: <TextLink href="mailto:hello@ironroom.example">hello@ironroom.example</TextLink> },
     photos: [ <Img key="0" photo={ h.floor } />, <Img key="1" photo={ h.group } />, <Img key="2" photo={ h.coaching } /> ],
     social: <>{ [ [ "X", "https://twitter.com/Lovable" ], [ "Discord", "https://discord.com/invite/lovable-dev" ], [ "Reddit", "https://reddit.com/r/lovable" ], [ "YouTube", "https://www.youtube.com/@lovable" ], [ "LinkedIn", "https://www.linkedin.com/company/lovable-dev/" ] ].map( ( [ label, href ] ) => <TextLink key={ href } href={ href }>{ label }</TextLink> ) }</>,
     copyright: "© Iron Room Gym, 2026"
@@ -111,7 +111,7 @@ export const siteContent: SiteContent = {
         people={ linked( people.slice( 0, 4 ) ) }
       />
       <QuoteRow label="What members say" size="display" quotes={ quotes } />
-      <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Find us in Brooklyn" media={ <Img photo={ h.floor } /> } action={ <TextLink href={ "/contact" } underline="hover">214 Atlantic Avenue →</TextLink> } />
+      <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Find us in Bandra" media={ <Img photo={ h.floor } /> } action={ <TextLink href={ "/contact" } underline="hover">Turner Road →</TextLink> } />
     </>
   ),
   pages: {
@@ -153,7 +153,7 @@ export const siteContent: SiteContent = {
             values={ [
               { id: "matched", title: "Real coaching", text: <p>Coaches on the floor at every hour, checking your form and your progress.</p>, ground: PEACH },
               { id: "affordable", title: "Fair prices", text: <p>Month-to-month memberships with no joining fee and student discounts.</p>, ground: SAGE },
-              { id: "near", title: "Open early, open late", text: <p>5am to 11pm, every day, on Atlantic Avenue.</p>, ground: BUTTER }
+              { id: "near", title: "Open early, open late", text: <p>5am to 11pm, every day, in Bandra West.</p>, ground: BUTTER }
             ] }
           />
           <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="“I finally enjoy training”" media={ <Img photo={ h.hero } /> } action={ <span className="text-meta">Member, unlimited classes</span> } />
@@ -197,8 +197,8 @@ export const siteContent: SiteContent = {
             media={ <Img photo={ h.hero } /> }
             rows={ [
               { id: "call", label: "Free trial", content: <><p>One free session with a coach. Tell us your goals and we will set you up with the right plan.</p><ContactDetailsForm subject="Free trial" /></> },
-              { id: "visit", label: "Visit", content: <><p>214 Atlantic Avenue, Floor 3, Brooklyn, NY 11201. Step-free, with lockers and showers.</p><p>Every day, 5:00 to 23:00.</p></> },
-              { id: "phone", label: "Call", content: <><p>(718) 555-0142</p></> }
+              { id: "visit", label: "Visit", content: <><p>Rehan Plaza, Floor 1, Turner Road, Bandra West, Mumbai 400050. Step-free, with lockers and showers.</p><p>Every day, 5:00 to 23:00.</p></> },
+              { id: "phone", label: "Call", content: <><p>+91 98200 12345</p></> }
             ] }
           />
           <MenuList groups={ fees } note="Student and family discounts available. Ask on your trial." />

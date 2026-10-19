@@ -9,6 +9,7 @@ import {
 import { Badge } from "@/components/base/badge";
 import { type ContactMessage } from "@/lib/data-provider";
 import { formatMessageDateShort } from "../lib";
+import { MEMBER_LABELS } from "./message-detail-panel";
 
 const statusBadge: Record<
   "new" | "read",
@@ -34,6 +35,7 @@ export function MessagesTable({
             <TableHead>Subject</TableHead>
             <TableHead>Date</TableHead>
             <TableHead>Status</TableHead>
+            <TableHead>Member</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -58,6 +60,11 @@ export function MessagesTable({
                 </TableCell>
                 <TableCell>
                   {badge && <Badge color={badge.color}>{badge.label}</Badge>}
+                </TableCell>
+                <TableCell className="text-muted-foreground">
+                  {message.inquiry_type === "Free trial"
+                    ? MEMBER_LABELS[message.member_status ?? "pending"]
+                    : "—"}
                 </TableCell>
               </TableRow>
             );

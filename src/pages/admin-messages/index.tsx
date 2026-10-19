@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AdminPage } from "@/components/admin-page";
 import { useDataProvider, type ContactMessage } from "@/lib/data-provider";
@@ -24,12 +27,37 @@ export default function AdminMessages() {
     }
   };
 
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (typeof Notification !== "undefined" && Notification.permission === "default") {
+      Notification.requestPermission().catch(() => {});
+    }
+    const channel = supabase
+      .channel("new-enquiries")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "contact_messages" }, (payload) => {
+        const row = payload.new as { name?: string; subject?: string };
+        const text = `New ${row.subject === "Free trial" ? "free trial request" : "message"} from ${row.name ?? "someone"}`;
+        toast.success(text);
+        if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+          new Notification("Iron Room Gym", { body: text });
+        }
+        queryClient.invalidateQueries({ queryKey: ["messages"] });
+      })
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [queryClient]);
+
+  const newCount = messages.filter((m) => m.status === "new").length;
+  useEffect(() => {
+    document.title = newCount ? `(${newCount}) Enquiries` : "Enquiries";
+  }, [newCount]);
+
   const isEmpty = messages.length === 0;
 
   return (
     <AdminPage
-      title="Messages"
-      description="Messages sent through your contact form."
+      title="Enquiries"
+      description="Free trial requests and messages. Call them, then mark whether they joined."
     >
       <Tabs
         value={messageTab}

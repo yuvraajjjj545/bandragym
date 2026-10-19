@@ -43,7 +43,7 @@ const plans: Plan[] = [
   { id: "open", name: "Open gym", tagline: "Full access to the floor, racks and cardio.", price: "₹8,000", cadence: "per month", features: [ "Floor, racks and cardio", "Open 5am to 11pm, every day", "Lockers and showers included", "Month to month, no contract" ], cta: { label: "Book a free trial", href: "/contact" } },
   { id: "classes", name: "Unlimited classes", tagline: "Every class we run, plus open gym.", price: "₹12,000", cadence: "per month", features: [ "Everything in Open gym", "Strength, conditioning and mobility classes", "Morning, lunch and evening timetable", "Coaches check your form in class" ], cta: { label: "Book a free trial", href: "/contact" }, badge: "Most popular", featured: true },
   { id: "pt", name: "Personal training", tagline: "Sixty minutes one-to-one with a coach.", price: "₹2,500", cadence: "per session", features: [ "A programme built for you", "Form coaching in every session", "Sessions in mornings or evenings", "Add to any membership" ], cta: { label: "Book a free trial", href: "/contact" } },
-  { id: "teams", name: "Team and corporate", tagline: "For workplaces and sports teams.", price: "From ₹60,000", cadence: "per month", features: [ "Group memberships for your team", "Sessions in the gym or on-site", "Strength and conditioning plans", "One coach who knows your group" ], cta: { label: "Talk to us", href: "/contact" } }
+  { id: "teams", name: "Team and corporate", tagline: "For workplaces and sports teams.", price: "₹60,000", prefix: "From", cadence: "per month", features: [ "Group memberships for your team", "Sessions in the gym or on-site", "Strength and conditioning plans", "One coach who knows your group" ], cta: { label: "Talk to us", href: "/contact" } }
 ];
 
 const questions = [

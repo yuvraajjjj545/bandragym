@@ -11,6 +11,7 @@ export interface Plan {
   name: ReactNode;
   tagline?: ReactNode;
   price: ReactNode;
+  prefix?: ReactNode;
   cadence?: ReactNode;
   features: ReactNode[];
   cta: { label: ReactNode; href: string };
@@ -50,9 +51,12 @@ function Card( { plan, index }: { plan: Plan; index: number } ) {
         <p className="m-0 min-h-[1.5em] text-meta">{ plan.badge ?? '\u00A0' }</p>
         <h3 className="m-0 mt-4 text-h4">{ plan.name }</h3>
         { plan.tagline && <p className="m-0 mt-3 text-small opacity-70">{ plan.tagline }</p> }
-        <p className="m-0 mt-6 flex flex-wrap items-baseline gap-x-3 text-h3">
-          <span>{ plan.price }</span>
-          { plan.cadence && <span className="text-small opacity-70">{ plan.cadence }</span> }
+        <p className="m-0 mt-6 text-h3">
+          { plan.prefix && <span className="mb-1 block text-small opacity-70">{ plan.prefix }</span> }
+          <span className="flex flex-wrap items-baseline gap-x-3">
+            <span>{ plan.price }</span>
+            { plan.cadence && <span className="text-small opacity-70">{ plan.cadence }</span> }
+          </span>
         </p>
         <CallToAction label={ plan.cta.label } href={ plan.cta.href } featured={ featured } />
         <hr className="m-0 mt-8 h-px border-0 bg-current opacity-20" />

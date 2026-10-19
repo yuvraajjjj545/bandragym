@@ -4,6 +4,8 @@ import { ContactDetails } from "@/components/contact-details/contact-details";
 import { ContactDetailsForm } from "@/components/contact-details/contact-details-form";
 import { EmblemBand } from "@/components/emblem-band/emblem-band";
 import { MenuList } from "@/components/menu-list/menu-list";
+import { PlanCards } from "@/components/plan-cards/plan-cards";
+import type { Plan } from "@/components/plan-cards/plan-cards";
 import { QuoteRow } from "@/components/quote-row/quote-row";
 import { SplitBlock } from "@/components/split-block/split-block";
 import { StatementSection } from "@/components/statement-section/statement-section";
@@ -37,13 +39,11 @@ const quotes = [
   { id: "c", text: "No mirrors full of posers. Just good coaches and people who cheer you on.", who: "Member, open gym" }
 ];
 
-const sessions = [
-  { id: "memberships", label: "Memberships", items: [
-    { id: "open", name: "Open gym", price: "₹8,000/mo", text: "Full access to the floor, racks and cardio, 5am to 11pm, seven days a week." },
-    { id: "classes", name: "Unlimited classes", price: "₹12,000/mo", text: "Strength, conditioning and mobility classes, plus open gym access." },
-    { id: "pt", name: "Personal training", price: "₹2,500", text: "Sixty minutes one-to-one with a coach, with a programme built for you." },
-    { id: "teams", name: "Team and corporate", price: "From ₹60,000", text: "Group memberships and on-site sessions for workplaces and sports teams." }
-  ] }
+const plans: Plan[] = [
+  { id: "open", name: "Open gym", tagline: "Full access to the floor, racks and cardio.", price: "₹8,000", cadence: "per month", features: [ "Floor, racks and cardio", "Open 5am to 11pm, every day", "Lockers and showers included", "Month to month, no contract" ], cta: { label: "Book a free trial", href: "/contact" } },
+  { id: "classes", name: "Unlimited classes", tagline: "Every class we run, plus open gym.", price: "₹12,000", cadence: "per month", features: [ "Everything in Open gym", "Strength, conditioning and mobility classes", "Morning, lunch and evening timetable", "Coaches check your form in class" ], cta: { label: "Book a free trial", href: "/contact" }, badge: "Most popular", featured: true },
+  { id: "pt", name: "Personal training", tagline: "Sixty minutes one-to-one with a coach.", price: "₹2,500", cadence: "per session", features: [ "A programme built for you", "Form coaching in every session", "Sessions in mornings or evenings", "Add to any membership" ], cta: { label: "Book a free trial", href: "/contact" } },
+  { id: "teams", name: "Team and corporate", tagline: "For workplaces and sports teams.", price: "From ₹60,000", cadence: "per month", features: [ "Group memberships for your team", "Sessions in the gym or on-site", "Strength and conditioning plans", "One coach who knows your group" ], cta: { label: "Talk to us", href: "/contact" } }
 ];
 
 const questions = [
@@ -147,7 +147,12 @@ export const siteContent: SiteContent = {
             action={ <TextLink href={ "/contact" }>Book a free trial →</TextLink> }
             media={ <Img photo={ h.group } /> }
           />
-          <MenuList groups={ sessions } note="No joining fee, no contract. Pause or cancel any time." />
+          <PlanCards
+            title="Memberships"
+            intro="Pick a plan, train for a month, then change or stop whenever you like."
+            plans={ plans }
+            note="No joining fee, no contract. Pause or cancel any time."
+          />
           <ValueColumns
             title="Why people choose us"
             values={ [

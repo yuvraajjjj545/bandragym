@@ -26,7 +26,7 @@ const people: TeamPerson[] = [
   { id: "marcus", name: "Marcus Reid", pronouns: "he/him", role: "Founder, head strength coach", tags: [ "strength", "powerlifting" ], photo: <Img photo={ h.coach1 } />, bio: <><p>Marcus opened Iron Room in 2019 after a decade coaching college athletes. He builds simple, heavy programmes that last.</p><p>On the floor mornings, Monday to Friday.</p></> },
   { id: "sofia", name: "Sofia Marín", pronouns: "she/her", role: "Personal trainer", tags: [ "strength", "beginners" ], photo: <Img photo={ h.coach2 } />, bio: <><p>Sofia loves first-timers. She teaches the big lifts step by step until they feel like yours.</p><p>One-to-one sessions, evenings included.</p></> },
   { id: "andre", name: "Andre Cole", pronouns: "he/him", role: "Conditioning coach", tags: [ "conditioning", "classes" ], photo: <Img photo={ h.coach3 } />, bio: <><p>Andre runs the conditioning classes: kettlebells, sleds, and the Saturday finisher.</p><p>Leads the 6am and 6pm classes.</p></> },
-  { id: "priya", name: "Priya Shah", pronouns: "she/her", role: "Mobility and recovery coach", tags: [ "mobility", "recovery" ], photo: <Img photo={ h.coach4 } />, bio: <><p>Priya keeps members moving well, with mobility classes and return-from-injury plans.</p><p>Mobility classes Tuesday and Thursday.</p></> }
+  { id: "rohan", name: "Rohan Mehta", pronouns: "he/him", role: "Mobility and recovery coach", tags: [ "mobility", "recovery" ], photo: <Img photo={ h.coach4 } />, bio: <><p>Rohan keeps members moving well, with mobility classes and return-from-injury plans.</p><p>Mobility classes Tuesday and Thursday.</p></> }
 ];
 
 const linked = ( list: TeamPerson[] ) => list.map( person => ( { ...person, href: `/team#${ person.id }` } ) );

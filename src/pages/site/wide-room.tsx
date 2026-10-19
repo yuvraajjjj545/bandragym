@@ -23,115 +23,112 @@ const SAGE = "#cdd8c1";
 const BUTTER = "#ead9a0";
 
 const people: TeamPerson[] = [
-  { id: "amara", name: "Amara Okafor", pronouns: "she/her", role: "Founder, LCSW", tags: [ "anxiety", "identity" ], photo: <Img photo={ h.trAmara } />, bio: <><p>Amara started Wide Room in 2019 after ten years in community mental health. She works with adults who feel they have to leave part of themselves at the door.</p><p>She sees clients in Brooklyn on Tuesdays and Thursdays, and online the rest of the week.</p></> },
-  { id: "dana", name: "Dana Whitfield", pronouns: "she/they", role: "Therapist, LMFT", tags: [ "couples", "identity" ], photo: <Img photo={ h.trDana } />, bio: <><p>Dana works with couples and polycules on trust, conflict and the conversations that keep getting put off.</p><p>Sessions in person or online, evenings included.</p></> },
-  { id: "lucia", name: "Lucía Herrera", pronouns: "she/her", role: "Therapist, LMHC", tags: [ "anxiety", "grief" ], photo: <Img photo={ h.trLucia } />, bio: <><p>Lucía helps people with anxiety, panic and grief, in English and Spanish.</p><p>She uses ACT and EMDR, and leads the Tuesday grief group.</p></> },
-  { id: "nia", name: "Nia Campbell", pronouns: "she/her", role: "Therapist, LCSW", tags: [ "identity", "anxiety" ], photo: <Img photo={ h.trNia } />, bio: <><p>Nia works with Black and queer adults on identity, family and burnout.</p><p>Online only, across New York and New Jersey.</p></> },
-  { id: "rosa", name: "Rosa Lindgren", pronouns: "they/them", role: "Associate therapist, LMSW", tags: [ "couples", "grief" ], photo: <Img photo={ h.trRosa } />, bio: <><p>Rosa sees individuals and couples through big changes: a move, a breakup, a loss.</p><p>Lower fees, supervised by Amara.</p></> },
-  { id: "maya", name: "Maya Patel", pronouns: "she/her", role: "Therapist, PsyD", tags: [ "anxiety" ], photo: <Img photo={ h.trMaya } />, bio: <><p>Maya specialises in OCD and anxiety, using exposure work at a pace you agree to.</p><p>In person in Brooklyn on Mondays and Fridays.</p></> },
-  { id: "jo", name: "Jo Adebayo", pronouns: "they/them", role: "Group facilitator, LMSW", tags: [ "identity", "grief" ], photo: <Img photo={ h.trJo } />, bio: <><p>Jo runs the practice's groups: the Thursday identity group and the monthly grief circle.</p><p>Groups meet in Brooklyn, with one online group each season.</p></> }
+  { id: "marcus", name: "Marcus Reid", pronouns: "he/him", role: "Founder, head strength coach", tags: [ "strength", "powerlifting" ], photo: <Img photo={ h.coach1 } />, bio: <><p>Marcus opened Iron Room in 2019 after a decade coaching college athletes. He builds simple, heavy programmes that last.</p><p>On the floor mornings, Monday to Friday.</p></> },
+  { id: "sofia", name: "Sofia Marín", pronouns: "she/her", role: "Personal trainer", tags: [ "strength", "beginners" ], photo: <Img photo={ h.coach2 } />, bio: <><p>Sofia loves first-timers. She teaches the big lifts step by step until they feel like yours.</p><p>One-to-one sessions, evenings included.</p></> },
+  { id: "andre", name: "Andre Cole", pronouns: "he/him", role: "Conditioning coach", tags: [ "conditioning", "classes" ], photo: <Img photo={ h.coach3 } />, bio: <><p>Andre runs the conditioning classes: kettlebells, sleds, and the Saturday finisher.</p><p>Leads the 6am and 6pm classes.</p></> },
+  { id: "priya", name: "Priya Shah", pronouns: "she/her", role: "Mobility and recovery coach", tags: [ "mobility", "recovery" ], photo: <Img photo={ h.coach4 } />, bio: <><p>Priya keeps members moving well, with mobility classes and return-from-injury plans.</p><p>Mobility classes Tuesday and Thursday.</p></> }
 ];
 
 const linked = ( list: TeamPerson[] ) => list.map( person => ( { ...person, href: `/team#${ person.id }` } ) );
 
 const quotes = [
-  { id: "a", text: "For the first time I didn’t have to explain who I am before we could start.", who: "Client, individual therapy" },
-  { id: "b", text: "We came in barely talking. Six months later we argue like people who like each other.", who: "Clients, couples therapy" },
-  { id: "c", text: "The Thursday group is the one hour of the week I don’t move.", who: "Member, identity group" }
+  { id: "a", text: "I walked in unable to do a push-up. A year later I deadlifted twice my bodyweight.", who: "Member, personal training" },
+  { id: "b", text: "The 6am class is the reason I get out of bed, and I've never felt better.", who: "Member, group classes" },
+  { id: "c", text: "No mirrors full of posers. Just good coaches and people who cheer you on.", who: "Member, open gym" }
 ];
 
 const sessions = [
-  { id: "sessions", label: "Sessions", items: [
-    { id: "individual", name: "Individual therapy", price: "$180", text: "Fifty minutes, weekly or every other week, in Brooklyn or online. Most people start within a week." },
-    { id: "couples", name: "Couples and relationships", price: "$220", text: "Seventy-five minutes for couples and polycules, in person or online." },
-    { id: "groups", name: "Groups", price: "$60", text: "Ninety minutes, six to eight people, weekly for ten weeks. Identity on Thursdays, grief on the first Sunday of the month." },
-    { id: "workshops", name: "Workshops for teams", price: "From $900", text: "Half-day sessions for workplaces and schools on burnout, boundaries and inclusive care." }
+  { id: "memberships", label: "Memberships", items: [
+    { id: "open", name: "Open gym", price: "$79/mo", text: "Full access to the floor, racks and cardio, 5am to 11pm, seven days a week." },
+    { id: "classes", name: "Unlimited classes", price: "$149/mo", text: "Strength, conditioning and mobility classes, plus open gym access." },
+    { id: "pt", name: "Personal training", price: "$90", text: "Sixty minutes one-to-one with a coach, with a programme built for you." },
+    { id: "teams", name: "Team and corporate", price: "From $900", text: "Group memberships and on-site sessions for workplaces and sports teams." }
   ] }
 ];
 
 const questions = [
   { id: "faq", label: "Questions", items: [
-    { id: "start", name: "How do I start?", text: "Book a free fifteen-minute call. We talk about what you are looking for and match you with someone on the team." },
-    { id: "insurance", name: "Do you take insurance?", text: "We are in network with Aetna and Cigna, and give a receipt for out-of-network claims to everyone else." },
-    { id: "sliding", name: "Is there a sliding scale?", text: "Yes, a third of our hours cost between $60 and $120. Ask on your first call." },
-    { id: "online", name: "Can I do therapy online?", text: "Yes, anywhere in New York and New Jersey, on a private video link." },
-    { id: "who", name: "Who do you work with?", text: "Adults, couples and polycules, with a focus on queer, trans and BIPOC clients. Everyone is welcome." },
-    { id: "cancel", name: "What if I need to cancel?", text: "Cancel up to a day before at no cost. Later than that, the session is charged." }
+    { id: "start", name: "How do I start?", text: "Book a free trial session. A coach shows you around, and you train with us that day." },
+    { id: "beginner", name: "I'm a total beginner. Is that OK?", text: "Absolutely. Most of our members started with no experience, and every class has options for every level." },
+    { id: "contract", name: "Is there a contract?", text: "No. Memberships are month to month, and you can pause or cancel any time." },
+    { id: "hours", name: "When are you open?", text: "Every day, 5am to 11pm. Classes run morning, lunch and evening." },
+    { id: "bring", name: "What should I bring?", text: "Trainers, water and a towel. Lockers and showers are free." },
+    { id: "cancel", name: "What if I miss a booked class?", text: "Cancel up to two hours before at no cost. Later than that counts as a class used." }
   ] }
 ];
 
 const fees = [
-  { id: "fees", label: "Fees", items: [
-    { id: "individual", name: "Individual session", price: "$180", text: "Fifty minutes." },
-    { id: "couples", name: "Couples session", price: "$220", text: "Seventy-five minutes." },
-    { id: "group", name: "Group session", price: "$60", text: "Ninety minutes." },
-    { id: "sliding", name: "Sliding scale", price: "$60–120", text: "A third of our hours, for anyone who needs it." }
+  { id: "fees", label: "Prices", items: [
+    { id: "day", name: "Day pass", price: "$20", text: "One visit, full access." },
+    { id: "open", name: "Open gym", price: "$79/mo", text: "Month to month." },
+    { id: "classes", name: "Unlimited classes", price: "$149/mo", text: "Includes open gym." },
+    { id: "pt", name: "Personal training", price: "$90", text: "Sixty minutes." }
   ] }
 ];
 
 export const siteContent: SiteContent = {
-  name: "therapist",
-  title: "Therapist",
+  name: "gym",
+  title: "Iron Room Gym",
   pack: wideRoom,
   layout: "margin",
   header: {
-    name: "Wide Room",
+    name: "Iron Room",
     home: "/",
-    start: [ { label: "Team", href: "/team" }, { label: "Offerings", href: "/offerings" }, { label: "About", href: "/about" } ],
-    end: [ { label: "Book a call", href: "/contact" } ]
+    start: [ { label: "Team", href: "/team" }, { label: "Memberships", href: "/offerings" }, { label: "About", href: "/about" } ],
+    end: [ { label: "Free trial", href: "/contact" } ]
   },
   hero: (
     <BreathingHero
-      title="Room to be all of you"
-      lede="Therapy with clinicians who share your experience, in Brooklyn and online, often within a week."
-      action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Book a free first call →</TextLink></span> }
-      media={ <Img photo={ h.trTwoWomen } /> }
+      title="Get strong. Stay strong."
+      lede="Coached strength training, classes and open gym in Brooklyn, for every level."
+      action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Book a free trial →</TextLink></span> }
+      media={ <Img photo={ h.hero } /> }
     />
   ),
   footer: {
-    contact: { label: "Start here", text: "Book a free first call", action: <TextLink href={ "/contact" }>Book a call</TextLink> },
-    address: { label: "Practice / Brooklyn", lines: [ "Wide Room Therapy", "214 Atlantic Avenue, Floor 3", "Brooklyn, NY 11201" ], action: <TextLink href="mailto:hello@wideroom.example">hello@wideroom.example</TextLink> },
-    photos: [ <Img key="0" photo={ h.trArmchair } />, <Img key="1" photo={ h.trLivingRoom } />, <Img key="2" photo={ h.trBlueChair } /> ],
+    contact: { label: "Start here", text: "Book a free trial session", action: <TextLink href={ "/contact" }>Free trial</TextLink> },
+    address: { label: "Gym / Brooklyn", lines: [ "Iron Room Gym", "214 Atlantic Avenue, Floor 3", "Brooklyn, NY 11201" ], action: <TextLink href="mailto:hello@ironroom.example">hello@ironroom.example</TextLink> },
+    photos: [ <Img key="0" photo={ h.floor } />, <Img key="1" photo={ h.group } />, <Img key="2" photo={ h.coaching } /> ],
     social: <>{ [ [ "X", "https://twitter.com/Lovable" ], [ "Discord", "https://discord.com/invite/lovable-dev" ], [ "Reddit", "https://reddit.com/r/lovable" ], [ "YouTube", "https://www.youtube.com/@lovable" ], [ "LinkedIn", "https://www.linkedin.com/company/lovable-dev/" ] ].map( ( [ label, href ] ) => <TextLink key={ href } href={ href }>{ label }</TextLink> ) }</>,
-    copyright: "© Wide Room Therapy, 2026"
+    copyright: "© Iron Room Gym, 2026"
   },
   after: (
     <>
       <EmblemBand
         ground={ MOSS }
         ink={ OAT }
-        title="A small practice, a wide door"
-        lede="Individual, couples and group therapy for queer, trans and BIPOC adults, and anyone who felt they had to shrink."
-        links={ [ { label: "See individual therapy", href: "/offerings" }, { label: "See couples therapy", href: "/offerings" }, { label: "See groups", href: "/offerings" } ] }
+        title="A small gym, serious coaching"
+        lede="Personal training, group classes and open gym for anyone who wants to get stronger, from first-timers to competitors."
+        links={ [ { label: "See personal training", href: "/offerings" }, { label: "See classes", href: "/offerings" }, { label: "See memberships", href: "/offerings" } ] }
       />
-      <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Individual therapy" media={ <Img photo={ h.trTalk } /> } action={ <TextLink href={ "/offerings" } underline="hover">How it works →</TextLink> } />
-      <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Couples and relationships" media={ <Img photo={ h.trCouple } /> } action={ <TextLink href={ "/offerings" } underline="hover">How it works →</TextLink> } />
-      <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Groups" media={ <Img photo={ h.trGroup } /> } action={ <TextLink href={ "/offerings" } underline="hover">This season’s groups →</TextLink> } />
+      <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Personal training" media={ <Img photo={ h.coaching } /> } action={ <TextLink href={ "/offerings" } underline="hover">How it works →</TextLink> } />
+      <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Group classes" media={ <Img photo={ h.group } /> } action={ <TextLink href={ "/offerings" } underline="hover">How it works →</TextLink> } />
+      <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Open gym" media={ <Img photo={ h.floor } /> } action={ <TextLink href={ "/offerings" } underline="hover">See the floor →</TextLink> } />
       <TeamGrid
-        title="Our care team"
-        intro="Seven clinicians, most of whom share the communities they work with."
-        action={ <TextLink href={ "/team" } underline="hover">Meet the whole team →</TextLink> }
+        title="Our coaches"
+        intro="Four certified coaches who know your name and your numbers."
+        action={ <TextLink href={ "/team" } underline="hover">Meet the coaches →</TextLink> }
         people={ linked( people.slice( 0, 4 ) ) }
       />
-      <QuoteRow label="What clients say" size="display" quotes={ quotes } />
-      <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="In person in Brooklyn" media={ <Img photo={ h.trArmchair } /> } action={ <TextLink href={ "/contact" } underline="hover">214 Atlantic Avenue →</TextLink> } />
+      <QuoteRow label="What members say" size="display" quotes={ quotes } />
+      <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Find us in Brooklyn" media={ <Img photo={ h.floor } /> } action={ <TextLink href={ "/contact" } underline="hover">214 Atlantic Avenue →</TextLink> } />
     </>
   ),
   pages: {
     team: {
-      title: "Team",
+      title: "Coaches",
       content: (
         <>
         <BreathingHero
           size="page"
-          title="Our care team"
-          lede="Seven therapists and group facilitators who honour every part of who you are."
-          action={ <TextLink href={ "/contact" }>Book a free first call →</TextLink> }
-          media={ <Img photo={ h.trNotes } /> }
+          title="Our coaches"
+          lede="Certified coaches who meet you where you are and push you a little further."
+          action={ <TextLink href={ "/contact" }>Book a free trial →</TextLink> }
+          media={ <Img photo={ h.coaching } /> }
         />
         <TeamGrid
-          title="Find the right person"
-          intro="Every clinician, in their own words."
+          title="Find your coach"
+          intro="Every coach, in their own words."
           people={ people }
           bios="inline"
           bookHref={ "/contact" }
@@ -140,28 +137,28 @@ export const siteContent: SiteContent = {
       )
     },
     offerings: {
-      title: "Offerings",
+      title: "Memberships",
       content: (
         <>
           <BreathingHero
             size="page"
-            title="Ways to work with us"
-            lede="Weekly sessions, couples work, groups and workshops, and every first call is free."
-            action={ <TextLink href={ "/contact" }>Book a free first call →</TextLink> }
-            media={ <Img photo={ h.trSupport } /> }
+            title="Ways to train with us"
+            lede="Open gym, classes and personal training, and your first session is free."
+            action={ <TextLink href={ "/contact" }>Book a free trial →</TextLink> }
+            media={ <Img photo={ h.group } /> }
           />
-          <MenuList groups={ sessions } note="Fees are per session. Ask about the sliding scale on your first call." />
+          <MenuList groups={ sessions } note="No joining fee, no contract. Pause or cancel any time." />
           <ValueColumns
             title="Why people choose us"
             values={ [
-              { id: "matched", title: "Matched, not assigned", text: <p>A first call with a real person, who matches you with the clinician who fits, not whoever has a gap.</p>, ground: PEACH },
-              { id: "affordable", title: "Within reach", text: <p>A third of our hours are on a sliding scale, and we are in network with Aetna and Cigna.</p>, ground: SAGE },
-              { id: "near", title: "Near and online", text: <p>A quiet room on Atlantic Avenue, or a private video link anywhere in New York and New Jersey.</p>, ground: BUTTER }
+              { id: "matched", title: "Real coaching", text: <p>Coaches on the floor at every hour, checking your form and your progress.</p>, ground: PEACH },
+              { id: "affordable", title: "Fair prices", text: <p>Month-to-month memberships with no joining fee and student discounts.</p>, ground: SAGE },
+              { id: "near", title: "Open early, open late", text: <p>5am to 11pm, every day, on Atlantic Avenue.</p>, ground: BUTTER }
             ] }
           />
-          <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="“I stopped rehearsing before each session”" media={ <Img photo={ h.trDiscuss } /> } action={ <span className="text-meta">Client, individual therapy</span> } />
+          <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="“I finally enjoy training”" media={ <Img photo={ h.hero } /> } action={ <span className="text-meta">Member, unlimited classes</span> } />
           <MenuList groups={ questions } />
-          <SplitBlock variant="full" ground={ SAGE } ink={ MOSS } text="Not sure where to start?" media={ <Img photo={ h.trSmile } /> } action={ <TextLink href={ "/contact" } underline="hover">Book a free first call →</TextLink> } />
+          <SplitBlock variant="full" ground={ SAGE } ink={ MOSS } text="Not sure where to start?" media={ <Img photo={ h.coaching } /> } action={ <TextLink href={ "/contact" } underline="hover">Book a free trial →</TextLink> } />
         </>
       )
     },
@@ -171,23 +168,23 @@ export const siteContent: SiteContent = {
         <>
           <BreathingHero
             size="page"
-            title="About the practice"
-            lede="Wide Room opened in 2019 with one room, and seven clinicians now see two hundred people a week."
-            action={ <TextLink href={ "/team" }>Meet the team →</TextLink> }
-            media={ <Img photo={ h.trSofa } /> }
+            title="About the gym"
+            lede="Iron Room opened in 2019 with two racks, and now four hundred members train here every week."
+            action={ <TextLink href={ "/team" }>Meet the coaches →</TextLink> }
+            media={ <Img photo={ h.floor } /> }
           />
-          <EmblemBand ground={ MOSS } ink={ OAT } title="Bring every part of you" />
+          <EmblemBand ground={ MOSS } ink={ OAT } title="Every rep counts" />
           <ValueColumns
             title="What we hold to"
             values={ [
-              { id: "slow", title: "Slow", text: <p>We go at your pace, and nobody is rushed toward a diagnosis or a deadline.</p>, ground: PEACH },
-              { id: "seen", title: "Seen", text: <p>Most of our clinicians share the communities they work with, so you start from understanding, not explaining.</p>, ground: SAGE },
-              { id: "open", title: "Open", text: <p>A third of our hours are on a sliding scale, because good care shouldn’t depend on your job.</p>, ground: BUTTER }
+              { id: "slow", title: "Form first", text: <p>We teach good movement before heavy weight, so you train for years, not weeks.</p>, ground: PEACH },
+              { id: "seen", title: "Everyone welcome", text: <p>No egos and no judgement. Beginners and competitors share the same floor.</p>, ground: SAGE },
+              { id: "open", title: "Progress you can see", text: <p>We track your lifts and check in every month, so you always know how far you have come.</p>, ground: BUTTER }
             ] }
           />
-          <TeamGrid title="Who leads the practice" people={ linked( people.slice( 0, 4 ) ) } />
+          <TeamGrid title="Who runs the gym" people={ linked( people.slice( 0, 4 ) ) } />
           <QuoteRow label="In their words" size="display" quotes={ quotes } />
-          <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Amara Okafor, founder" media={ <Img photo={ h.trAmara } /> } action={ <TextLink href={ "/team" } underline="hover">Meet the team →</TextLink> } />
+          <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Marcus Reid, founder" media={ <Img photo={ h.coach1 } /> } action={ <TextLink href={ "/team" } underline="hover">Meet the coaches →</TextLink> } />
         </>
       )
     },
@@ -196,15 +193,15 @@ export const siteContent: SiteContent = {
       content: (
         <>
           <ContactDetails
-            title="Book a free first call"
-            media={ <Img photo={ h.trLivingRoom } /> }
+            title="Book a free trial"
+            media={ <Img photo={ h.hero } /> }
             rows={ [
-              { id: "call", label: "A first call", content: <><p>Fifteen minutes, free, on the phone or by video. Tell us a little about what you are looking for and we will match you with someone on the team.</p><ContactDetailsForm subject="First call" /></> },
-              { id: "visit", label: "Visit", content: <><p>214 Atlantic Avenue, Floor 3, Brooklyn, NY 11201. Step-free, with a quiet waiting room.</p><p>Monday to Friday, 8:00 to 20:00. Saturday, 9:00 to 14:00.</p></> },
-              { id: "crisis", label: "In a crisis", content: <><p>We are not an emergency service. If you are in danger, call or text 988, or go to your nearest emergency room.</p></> }
+              { id: "call", label: "Free trial", content: <><p>One free session with a coach. Tell us your goals and we will set you up with the right plan.</p><ContactDetailsForm subject="Free trial" /></> },
+              { id: "visit", label: "Visit", content: <><p>214 Atlantic Avenue, Floor 3, Brooklyn, NY 11201. Step-free, with lockers and showers.</p><p>Every day, 5:00 to 23:00.</p></> },
+              { id: "phone", label: "Call", content: <><p>(718) 555-0142</p></> }
             ] }
           />
-          <MenuList groups={ fees } note="We are in network with Aetna and Cigna. Everyone else gets a receipt for out-of-network claims." />
+          <MenuList groups={ fees } note="Student and family discounts available. Ask on your trial." />
         </>
       )
     }

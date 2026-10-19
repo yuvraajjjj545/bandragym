@@ -1,22 +1,11 @@
-import trAmaraPhoto from "@/assets/therapist/trAmara.webp";
-import trDanaPhoto from "@/assets/therapist/trDana.webp";
-import trLuciaPhoto from "@/assets/therapist/trLucia.webp";
-import trNiaPhoto from "@/assets/therapist/trNia.webp";
-import trRosaPhoto from "@/assets/therapist/trRosa.webp";
-import trMayaPhoto from "@/assets/therapist/trMaya.webp";
-import trJoPhoto from "@/assets/therapist/trJo.webp";
-import trTwoWomenPhoto from "@/assets/therapist/trTwoWomen.webp";
-import trArmchairPhoto from "@/assets/therapist/trArmchair.webp";
-import trLivingRoomPhoto from "@/assets/therapist/trLivingRoom.webp";
-import trBlueChairPhoto from "@/assets/therapist/trBlueChair.webp";
-import trTalkPhoto from "@/assets/therapist/trTalk.webp";
-import trCouplePhoto from "@/assets/therapist/trCouple.webp";
-import trGroupPhoto from "@/assets/therapist/trGroup.webp";
-import trNotesPhoto from "@/assets/therapist/trNotes.webp";
-import trSupportPhoto from "@/assets/therapist/trSupport.webp";
-import trDiscussPhoto from "@/assets/therapist/trDiscuss.webp";
-import trSmilePhoto from "@/assets/therapist/trSmile.webp";
-import trSofaPhoto from "@/assets/therapist/trSofa.webp";
+import heroPhoto from "@/assets/gym/hero.jpg";
+import groupPhoto from "@/assets/gym/group.jpg";
+import coachingPhoto from "@/assets/gym/coaching.jpg";
+import floorPhoto from "@/assets/gym/floor.jpg";
+import coach1Photo from "@/assets/gym/coach1.jpg";
+import coach2Photo from "@/assets/gym/coach2.jpg";
+import coach3Photo from "@/assets/gym/coach3.jpg";
+import coach4Photo from "@/assets/gym/coach4.jpg";
 
 export interface SitePhoto {
   src: string;
@@ -25,23 +14,12 @@ export interface SitePhoto {
 }
 
 export const home = {
-  trAmara: { src: trAmaraPhoto, alt: "A smiling woman in a tailored jacket" },
-  trDana: { src: trDanaPhoto, alt: "A smiling woman in glasses and a pale dress" },
-  trLucia: { src: trLuciaPhoto, alt: "A woman with curly hair smiling in an office" },
-  trNia: { src: trNiaPhoto, alt: "A woman in a patterned top in front of a whiteboard" },
-  trRosa: { src: trRosaPhoto, alt: "A woman in a purple dress holding a tablet" },
-  trMaya: { src: trMayaPhoto, alt: "A woman in a dark cardigan smiling in an office" },
-  trJo: { src: trJoPhoto, alt: "A woman in a shirt and tie smiling in an office" },
-  trTwoWomen: { src: trTwoWomenPhoto, alt: "Two women talking in armchairs in a calm, white room" },
-  trArmchair: { src: trArmchairPhoto, alt: "An armchair with a cushion by a window and plants" },
-  trLivingRoom: { src: trLivingRoomPhoto, alt: "A bright room with a beige sofa and an armchair" },
-  trBlueChair: { src: trBlueChairPhoto, alt: "A blue armchair and a small side table against a white wall" },
-  trTalk: { src: trTalkPhoto, alt: "A therapist listening to a client in a bright consulting room" },
-  trCouple: { src: trCouplePhoto, alt: "A couple on a sofa in a session with their therapist" },
-  trGroup: { src: trGroupPhoto, alt: "A therapist talking with two clients in a bright room" },
-  trNotes: { src: trNotesPhoto, alt: "A therapist taking notes while her client talks" },
-  trSupport: { src: trSupportPhoto, alt: "A therapist sitting close to a client who is upset" },
-  trDiscuss: { src: trDiscussPhoto, alt: "A client explaining something to his therapist across a low table" },
-  trSmile: { src: trSmilePhoto, alt: "A man laughing with his counsellor during a session" },
-  trSofa: { src: trSofaPhoto, alt: "A sofa with cushions and a soft armchair in a calm room" },
+  hero: { src: heroPhoto, alt: "A woman setting up for a barbell deadlift in a sunlit gym" },
+  group: { src: groupPhoto, alt: "A group class doing kettlebell swings by tall windows" },
+  coaching: { src: coachingPhoto, alt: "A coach guiding a member through a barbell squat" },
+  floor: { src: floorPhoto, alt: "An empty gym floor with squat racks and dumbbells" },
+  coach1: { src: coach1Photo, alt: "A strength coach with arms crossed in the gym" },
+  coach2: { src: coach2Photo, alt: "A smiling fitness coach in athletic wear" },
+  coach3: { src: coach3Photo, alt: "A conditioning coach holding a kettlebell" },
+  coach4: { src: coach4Photo, alt: "A mobility coach smiling in a bright studio" },
 } satisfies Record<string, SitePhoto>;

@@ -14,7 +14,7 @@ export interface SitePhoto {
 }
 
 export const home = {
-  hero: { src: heroPhoto, alt: "A woman setting up for a barbell deadlift in a sunlit gym" },
+  hero: { src: heroPhoto, alt: "A man setting up for a barbell deadlift in a sunlit gym" },
   group: { src: groupPhoto, alt: "A group class doing kettlebell swings by tall windows" },
   coaching: { src: coachingPhoto, alt: "A coach guiding a member through a barbell squat" },
   floor: { src: floorPhoto, alt: "An empty gym floor with squat racks and dumbbells" },

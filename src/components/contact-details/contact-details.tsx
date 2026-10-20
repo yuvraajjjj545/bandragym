@@ -13,16 +13,17 @@ export interface ContactDetailsProps {
   title: ReactNode;
   rows: ContactDetailsRow[];
   media: ReactNode;
+  heading?: 'h1' | 'h2';
   className?: string;
 }
 
-export function ContactDetails( { title, rows, media, className = '' }: ContactDetailsProps ) {
+export function ContactDetails( { title, rows, media, heading = 'h1', className = '' }: ContactDetailsProps ) {
   return (
     <section
       data-header="solid"
       className={ cn( 'bg-background px-[var(--grid-margin)] pb-40 pt-[calc(var(--site-header-height)_+_3.75rem)] text-foreground', className ) }
     >
-      <Reveal as="h1" className="m-0 text-h1 lg:w-[calc(var(--col)*11_-_var(--grid-gutter))]">{ title }</Reveal>
+      <Reveal as={ heading } className="m-0 text-h1 lg:w-[calc(var(--col)*11_-_var(--grid-gutter))]">{ title }</Reveal>
       <div className="mt-20 flex flex-col gap-[var(--grid-gutter)] lg:mt-[180px] lg:grid lg:grid-cols-12 lg:items-start">
         <div
           className={ cn(

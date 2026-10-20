@@ -6,6 +6,7 @@ import coach1Photo from "@/assets/gym/coach1.jpg";
 import coach2Photo from "@/assets/gym/coach2.jpg";
 import coach3Photo from "@/assets/gym/coach3.jpg";
 import coach4Photo from "@/assets/gym/coach4.jpg";
+import exteriorPhoto from "@/assets/gym/exterior.jpg";
 
 export interface SitePhoto {
   src: string;
@@ -22,4 +23,5 @@ export const home = {
   coach2: { src: coach2Photo, alt: "A smiling fitness coach in athletic wear" },
   coach3: { src: coach3Photo, alt: "A conditioning coach holding a kettlebell" },
   coach4: { src: coach4Photo, alt: "A mobility coach smiling in a bright studio" },
+  exterior: { src: exteriorPhoto, alt: "The street entrance of the gym on a leafy corner in Bandra West" },
 } satisfies Record<string, SitePhoto>;

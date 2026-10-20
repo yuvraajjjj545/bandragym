@@ -111,7 +111,17 @@ export const siteContent: SiteContent = {
         people={ linked( people.slice( 0, 4 ) ) }
       />
       <QuoteRow label="What members say" size="display" quotes={ quotes } />
-      <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Find us in Bandra" media={ <Img photo={ h.floor } /> } action={ <TextLink href={ "/contact" } underline="hover">Turner Road →</TextLink> } />
+      <ContactDetails
+        heading="h2"
+        title="Find us in Bandra"
+        media={ <Img photo={ h.exterior } /> }
+        rows={ [
+          { id: "visit", label: "Visit", content: <><p>Rehan Plaza, Floor 1, Turner Road, Bandra West, Mumbai 400050. Step-free, with lockers and showers.</p></> },
+          { id: "hours", label: "Hours", content: <><p>Every day, 5:00 to 23:00. Classes run morning, lunch and evening.</p></> },
+          { id: "phone", label: "Call", content: <><p>+91 98200 12345</p></> },
+          { id: "start", label: "Start here", content: <><p>One free session with a coach, no card needed.</p><TextLink href={ "/contact" }>Book a free trial →</TextLink></> }
+        ] }
+      />
     </>
   ),
   pages: {
